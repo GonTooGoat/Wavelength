@@ -20,7 +20,7 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-  const parsedUrl = new URL(req.url || '/', `http://127.0.0.1:${PORT}`);
+  const parsedUrl = new URL(req.url || '/', `http://0.0.0.0:${PORT}`);
   const urlPath = parsedUrl.pathname;
 
   // Strictly scoped proxy for Steam's GetRecentlyPlayedGames endpoint (avoids browser CORS)
@@ -68,6 +68,6 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Wavelength running at http://127.0.0.1:${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Wavelength running at http://0.0.0.0:${PORT}`);
 });
