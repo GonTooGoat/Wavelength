@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wavelength — Discovery, Live Media & Private Circles</title>
+  <meta name="theme-color" content="#0b0b11" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Navigation Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Wavelength</span>
+          <span class="brand-tag">beta · live journal</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="discover" id="nav-discover">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span>Discover</span>
+        </button>
+        <button class="nav-item" data-view="circles" id="nav-circles">
+          <span class="nav-icon" aria-hidden="true">◉</span>
+          <span>Circles</span>
+          <span class="nav-badge" id="circles-unread-badge">4</span>
+        </button>
+        <button class="nav-item" data-view="recaps" id="nav-recaps">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Recaps</span>
+          <span class="nav-dot" title="Sunday recap ready"></span>
+        </button>
+        <button class="nav-item" data-view="profile" id="nav-profile">
+          <span class="nav-icon" aria-hidden="true">◎</span>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <button class="btn-primary btn-log-side" id="open-log-btn">
+        <span>+</span> Log or Drop Media
+      </button>
+      <button class="btn-secondary" id="open-import-btn" style="width:100%;margin:-10px 0 8px;">
+        <span>⇩</span> Import Data (CSV / JSON)
+      </button>
+      <button class="btn-secondary" id="open-live-apis-btn" style="width:100%;margin:0 0 16px;border-color:rgba(155,123,255,0.38);">
+        <span>⚡</span> Live APIs & Sync
+      </button>
+
+      <div class="sidebar-circles">
+        <div class="sidebar-section-head">
+          <span>Your Private Circles</span>
+          <button class="icon-btn-xs" id="sidebar-new-circle-btn" title="Create private circle">+</button>
+        </div>
+        <div id="sidebar-circle-list" class="sidebar-circle-list"></div>
+      </div>
+
+      <div class="sidebar-me" id="sidebar-me" role="button" tabindex="0"></div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="main-stage">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-header">
+        <div class="brand brand-mobile">
+          <div class="brand-mark brand-mark-sm" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="brand-name">Wavelength</span>
+        </div>
+        <div class="mobile-header-actions">
+          <button class="pill-btn" id="mobile-new-circle-btn" title="New Circle">◉ +</button>
+          <button class="btn-primary btn-sm" id="mobile-log-btn">+ Log</button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <div id="view-container" class="view-container"></div>
+    </main>
+
+    <!-- Right Context Rail (Desktop) -->
+    <aside class="right-rail" id="right-rail" aria-label="Live activity and stats"></aside>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-item active" data-view="discover">
+        <span class="nav-icon">✦</span>
+        <span>Discover</span>
+      </button>
+      <button class="mobile-nav-item" data-view="circles">
+        <span class="nav-icon">◉</span>
+        <span>Circles</span>
+        <span class="nav-badge-sm" id="mobile-circles-badge">4</span>
+      </button>
+      <button class="mobile-nav-item" data-view="recaps">
+        <span class="nav-icon">◈</span>
+        <span>Recaps</span>
+      </button>
+      <button class="mobile-nav-item" data-view="profile">
+        <span class="nav-icon">◎</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Reaction Burst Layer -->
+  <div id="burst-root" class="burst-root" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="stats.js"></script>
+  <script src="live-apis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "Wavelength",
+  "short_name": "Wavelength",
+  "description": "Open media discovery & customizable profiles paired with private friend-group Circles and specialized focus recaps.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0b11",
+  "theme_color": "#ff5c77"
+}
